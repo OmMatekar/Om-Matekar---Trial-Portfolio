@@ -1,0 +1,1518 @@
+
+/* GOOGLE FONTS */
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@300;400;500&display=swap');
+
+
+/* BASIC SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* =====================================
+   PAGE 1 - PORTFOLIO COVER
+===================================== */
+
+.cover-page {
+    width: 100%;
+    min-height: 100vh;
+
+    background: linear-gradient(
+        to bottom,
+        #76F1FF 0%,
+        #B6F7F3 55%,
+        #FFFEED 100%
+    );
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cover-click {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.cover-page > .cover-click {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.cover-content {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.portfolio-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(75px, 19.5vw, 285px);
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: -4px;
+    line-height: 1.1;
+
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* Initially black letters */
+
+.portfolio-title .filled {
+    color: #111111;
+    -webkit-text-stroke: 1.5px #171BD5;
+
+    transition: color 0.3s ease;
+}
+
+/* Initially blue outlined letters */
+
+.portfolio-title .outline {
+    color: transparent;
+    -webkit-text-stroke: 2px #171BD5;
+
+    transition: -webkit-text-stroke 0.3s ease;
+}
+
+/* HOVER ANIMATION */
+
+.portfolio-title:hover .filled {
+    color: #171BD5;
+}
+
+.portfolio-title:hover .outline {
+    -webkit-text-stroke: 2px #111111;
+}
+
+
+/* NAME AND YEAR */
+
+.cover-details {
+    width: 88%;
+    margin: 75px auto 0;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    color: #171BD5;
+    font-size: clamp(18px, 2.5vw, 36px);
+    font-weight: 300;
+}
+
+.cover-line {
+    height: 1px;
+    background-color: #171BD5;
+    flex: 1;
+}
+
+.student-name,
+.cover-year {
+    white-space: nowrap;
+}
+
+
+/* GLASS TAPE EFFECT */
+
+.glass-tape {
+    position: absolute;
+
+    width: 220px;
+    height: 55px;
+
+    background: rgba(255, 255, 255, 0.43);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
+    box-shadow:
+        0 4px 7px rgba(0, 0, 0, 0.20),
+        inset 0 1px 2px rgba(255, 255, 255, 0.8);
+
+    z-index: 3;
+}
+
+.glass-tape::after {
+    content: "";
+    position: absolute;
+
+    width: 65px;
+    height: 35px;
+
+    background: rgba(13, 15, 108, 0.75);
+
+    filter: blur(9px);
+    border-radius: 50%;
+}
+
+
+/* LEFT TAPE */
+
+.tape-left {
+    top: 5%;
+    left: 14%;
+    transform: rotate(-31deg);
+}
+
+.tape-left::after {
+    top: 5px;
+    left: 80px;
+}
+
+
+/* RIGHT TAPE */
+
+.tape-right {
+    right: 14%;
+    bottom: 31%;
+    transform: rotate(-31deg);
+}
+
+.tape-right::after {
+    top: 8px;
+    right: 45px;
+}
+
+
+/* =====================================
+   PAGE 2 - ABOUT ME
+===================================== */
+
+.about-page {
+    width: 100%;
+    min-height: 100vh;
+
+    background-color: #FFFFE6;
+
+    padding: 6.1vh 3% 105px;
+
+    position: relative;
+}
+
+
+/* MAIN TWO-COLUMN LAYOUT */
+
+.about-layout {
+    display: grid;
+    grid-template-columns: 41% 1fr;
+    gap: 2.5%;
+
+    min-height: 84vh;
+}
+
+
+/* PROFILE IMAGE */
+
+.about-image {
+    width: 100%;
+    height: 84vh;
+
+    border-radius: 65px;
+    overflow: hidden;
+
+    background-color: #D8D8D8;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* RIGHT INFORMATION AREA */
+
+.about-information {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding-bottom: 0;
+}
+
+
+/* ABOUT ME HEADING */
+
+.about-information h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(25px, 2.5vw, 36px);
+
+    color: #278BD5;
+
+    margin-bottom: 18px;
+}
+
+.about-information p {
+    font-size: clamp(13px, 1.38vw, 20px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: #111111;
+}
+
+
+/* INTRODUCTION */
+
+.about-introduction {
+    width: 100%;
+}
+
+
+/* SKILLS AND INTERESTS */
+
+.about-middle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+
+    margin-top: 45px;
+}
+
+
+/* SOFTWARE AND CONTACT */
+
+.about-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+
+    margin-top: 45px;
+}
+
+
+
+/* SOFTWARE BOXES */
+
+.software-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 78px);
+    gap: 15px;
+}
+
+.software-box {
+    width: 78px;
+    height: 78px;
+
+    background-color: #D9D9D9;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* SOFTWARE ICON IMAGES */
+
+.software-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+
+
+/* CONTACT LINKS */
+
+.contact-section a {
+    color: #111111;
+    text-decoration: underline;
+}
+
+
+/* BOTTOM NAVIGATION BUTTONS */
+
+.page-navigation {
+    position: absolute;
+
+    left: 3%;
+    right: 3%;
+    bottom: 3.5%;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+.nav-button {
+    width: 160px;
+    height: 56px;
+
+    background: #B1A9E5;
+
+    border-radius: 24px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    text-decoration: none;
+
+    border-bottom: 4px solid #171BD5;
+
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.2);
+
+    transition: 0.25s ease;
+}
+
+.nav-button span {
+    font-size: 55px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.nav-button:hover {
+    transform: translateY(-4px);
+    background-color: #9288D7;
+}
+
+
+/* =====================================
+   PAGE 3 - TABLE OF CONTENTS
+===================================== */
+
+.contents-page {
+    width: 100%;
+    min-height: 100vh;
+
+    background-color: #FFFFE7;
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* HEADING */
+
+.contents-heading {
+    position: absolute;
+
+    top: 4%;
+    left: 3.5%;
+
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(45px, 8vw, 115px);
+
+    color: #171BD5;
+
+    line-height: 1;
+}
+
+
+/* GLASS TAPE POSITIONING */
+
+.contents-tape-left {
+    top: 3%;
+    left: 1%;
+
+    width: 115px;
+    height: 42px;
+
+    transform: rotate(-31deg);
+}
+
+.contents-tape-left::after {
+    width: 45px;
+    height: 25px;
+    left: 40px;
+    top: 7px;
+}
+
+.contents-tape-right {
+    top: 13%;
+    left: 48%;
+
+    width: 110px;
+    height: 42px;
+
+    transform: rotate(-31deg);
+}
+
+.contents-tape-right::after {
+    width: 45px;
+    height: 25px;
+    left: 35px;
+    top: 7px;
+}
+
+
+/* CATEGORY BUTTONS */
+
+.contents-buttons {
+    position: absolute;
+    inset: 0;
+}
+
+.category-button {
+    position: absolute;
+
+    width: 255px;
+    height: 48px;
+
+    border: 1px solid #111111;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+
+    color: #278BD5;
+    text-decoration: none;
+
+    background-color: transparent;
+
+    transition: 0.25s ease;
+}
+
+
+/* INDIVIDUAL BUTTON POSITIONS */
+
+.graphic-button {
+    top: 40%;
+    left: 10.8%;
+}
+
+.packaging-button {
+    top: 40%;
+    left: 50.5%;
+}
+
+.models-button {
+    top: 66.2%;
+    left: 32.6%;
+}
+
+.miscellaneous-button {
+    top: 66.2%;
+    left: 72.3%;
+}
+
+
+/* BUTTON HOVER EFFECT */
+
+.category-button:hover {
+    background-color: #278BD5;
+    color: white;
+
+    transform: scale(1.04);
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    .cover-page {
+        min-height: 100svh;
+    }
+
+    .portfolio-title {
+        font-size: 19vw;
+        letter-spacing: -2px;
+    }
+
+    .cover-details {
+        margin-top: 45px;
+        gap: 12px;
+    }
+
+    .glass-tape {
+        width: 120px;
+        height: 35px;
+    }
+
+    .about-page {
+        padding: 25px 5% 100px;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-image {
+        height: 60vh;
+        border-radius: 40px;
+    }
+
+    .about-middle,
+    .about-bottom {
+        gap: 25px;
+    }
+
+    .about-information p {
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    .software-grid {
+        grid-template-columns: repeat(3, 50px);
+        gap: 8px;
+    }
+
+    .software-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+    }
+
+    .page-navigation {
+        position: relative;
+        margin-top: 35px;
+        bottom: auto;
+    }
+
+    .nav-button {
+        width: 110px;
+        height: 48px;
+    }
+
+    .contents-heading {
+        font-size: 8vw;
+    }
+
+    .category-button {
+        width: 40%;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .graphic-button {
+        left: 5%;
+    }
+
+    .packaging-button {
+        left: 53%;
+    }
+
+    .models-button {
+        left: 5%;
+        top: 55%;
+    }
+
+    .miscellaneous-button {
+        left: 53%;
+        top: 55%;
+    }
+
+    .contents-page .page-navigation {
+        position: absolute;
+        bottom: 3%;
+    }
+
+}
+
+
+/* =====================================
+   PAGE 4 - GRAPHIC WORK DIVIDER
+===================================== */
+
+.section-page {
+    width: 100%;
+    min-height: 100vh;
+
+    background-color: #FFFFE6;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* SIDE DECORATIVE SHAPES */
+
+.side-shape {
+    position: absolute;
+
+    width: 21%;
+    height: 73%;
+
+    top: 16%;
+
+    background-color: #B5A9E8;
+
+    background-image:
+        radial-gradient(
+            rgba(255,255,255,0.5) 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            rgba(100,75,190,0.3) 1px,
+            transparent 1px
+        );
+
+    background-size: 5px 5px, 7px 7px;
+
+    border-radius: 10px;
+}
+
+.left-shape {
+    left: -2%;
+
+    clip-path: polygon(
+        0 0,
+        22% 40%,
+        100% 50%,
+        22% 60%,
+        0 100%
+    );
+}
+
+.right-shape {
+    right: -2%;
+
+    clip-path: polygon(
+        100% 0,
+        78% 40%,
+        0 50%,
+        78% 60%,
+        100% 100%
+    );
+}
+
+
+/* CENTRE HEADING */
+
+.section-heading {
+    font-family: 'Anton', sans-serif;
+
+    font-size: clamp(55px, 7.5vw, 110px);
+
+    color: #171BD5;
+
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+}
+
+
+/* GLASS TAPE ON HEADING */
+
+.section-tape-left {
+    top: 47%;
+    left: 29%;
+
+    width: 125px;
+    height: 38px;
+
+    transform: rotate(-31deg);
+}
+
+.section-tape-left::after {
+    width: 42px;
+    height: 24px;
+
+    left: 35px;
+    top: 5px;
+}
+
+.section-tape-right {
+    top: 53%;
+    right: 28%;
+
+    width: 125px;
+    height: 38px;
+
+    transform: rotate(-31deg);
+}
+
+.section-tape-right::after {
+    width: 42px;
+    height: 24px;
+
+    right: 35px;
+    top: 5px;
+}
+
+
+/* =====================================
+   PAGE 5 - COSTA COFFEE
+===================================== */
+
+.project-page {
+    width: 100%;
+    min-height: 100vh;
+
+    background-color: #FFFFE6;
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* COSTA COFFEE LEFT SIDE */
+
+.costa-page {
+    padding: 4.2vh 2.3%;
+}
+
+.project-left {
+    position: absolute;
+
+    left: 2.3%;
+    top: 4.2%;
+
+    width: 27%;
+}
+
+
+/* PROJECT NUMBER */
+
+.project-number {
+    font-size: clamp(15px, 1.6vw, 25px);
+
+    font-weight: 300;
+
+    color: #171BD5;
+}
+
+
+/* PROJECT TITLE */
+
+.project-title {
+    font-family: 'Barlow Condensed', sans-serif;
+
+    font-size: clamp(32px, 4vw, 58px);
+
+    font-weight: 800;
+
+    color: #3849ED;
+
+    position: absolute;
+
+    top: 15vh;
+    left: 0;
+}
+
+
+/* PROJECT DESCRIPTION BOX */
+
+.project-description {
+    position: absolute;
+
+    top: 35vh;
+    left: 0;
+
+    width: 100%;
+    height: 43vh;
+
+    border: 1px solid #111111;
+
+    padding: 0px;
+
+    font-size: 18px;
+    font-weight: 300;
+}
+
+
+/* COSTA IMAGE GRID */
+
+.costa-images {
+    position: absolute;
+
+    top: 4.2%;
+    right: 2.9%;
+
+    width: 64.1%;
+    height: 91%;
+
+    display: grid;
+
+    grid-template-columns: 1.18fr 1fr;
+    grid-template-rows: 1.7fr 0.65fr 1.48fr;
+
+    gap: 24px;
+}
+
+
+/* GREY IMAGE PLACEHOLDERS */
+
+.image-box {
+    background-color: #D9D9D9;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+
+/* COSTA INDIVIDUAL POSITIONS */
+
+.costa-image-1 {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.costa-image-2 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.costa-image-3 {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.costa-image-4 {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+.costa-image-5 {
+    grid-column: 2;
+    grid-row: 2 / 4;
+}
+
+
+/* IMAGES INSIDE PLACEHOLDERS */
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =====================================
+   PAGE 6 - ZOOTOPIA
+===================================== */
+
+.zootopia-page {
+    padding: 4.2vh 2.9%;
+}
+
+
+/* ZOOTOPIA HEADING */
+
+.zootopia-heading {
+    position: absolute;
+
+    top: 4.2%;
+    left: 2.9%;
+
+    font-family: 'Barlow Condensed', sans-serif;
+
+    font-size: clamp(30px, 3.9vw, 57px);
+
+    font-weight: 800;
+
+    color: #3849ED;
+}
+
+
+/* ZOOTOPIA PROJECT NUMBER */
+
+.zootopia-number {
+    position: absolute;
+
+    top: 6.1%;
+    right: 3%;
+
+    font-size: clamp(15px, 1.6vw, 25px);
+
+    font-weight: 300;
+
+    color: #171BD5;
+}
+
+
+/* ZOOTOPIA DESCRIPTION */
+
+.zootopia-description {
+    position: absolute;
+
+    top: 13.7%;
+    left: 2.9%;
+
+    width: 67%;
+    height: 17.3%;
+
+    border: 1px solid #111111;
+
+    padding: 0;
+}
+
+.zootopia-description p {
+    font-size: clamp(13px, 1.45vw, 21px);
+
+    font-weight: 300;
+
+    padding: 0;
+}
+
+
+/* ZOOTOPIA THREE IMAGE PLACEHOLDERS */
+
+.zootopia-images {
+    position: absolute;
+
+    left: 2.9%;
+    right: 2.9%;
+
+    bottom: 5.2%;
+
+    height: 58.5%;
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 0.83fr 0.9fr;
+
+    gap: 23px;
+}
+
+
+/* =====================================
+   RESPONSIVE ADJUSTMENTS
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    .section-heading {
+        font-size: 10vw;
+    }
+
+    .side-shape {
+        width: 18%;
+        height: 55%;
+        top: 22%;
+    }
+
+    .section-tape-left {
+        left: 18%;
+    }
+
+    .section-tape-right {
+        right: 18%;
+    }
+
+    .costa-page {
+        overflow: auto;
+        padding-bottom: 100px;
+    }
+
+    .project-left {
+        position: relative;
+        width: 100%;
+        left: 0;
+        top: 0;
+    }
+
+    .project-title {
+        position: relative;
+        top: auto;
+        margin-top: 50px;
+    }
+
+    .project-description {
+        position: relative;
+        top: auto;
+        width: 100%;
+        height: auto;
+        min-height: 120px;
+        margin-top: 30px;
+    }
+
+    .costa-images {
+        position: relative;
+        top: auto;
+        right: auto;
+
+        width: 100%;
+        height: 90vh;
+
+        margin-top: 35px;
+        gap: 10px;
+    }
+
+    .zootopia-page {
+        overflow: auto;
+        padding-bottom: 100px;
+    }
+
+    .zootopia-heading {
+        position: relative;
+        top: auto;
+        left: auto;
+        font-size: 7vw;
+    }
+
+    .zootopia-number {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-top: 15px;
+    }
+
+    .zootopia-description {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        min-height: 150px;
+        margin-top: 25px;
+        padding: 10px;
+    }
+
+    .zootopia-images {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        height: 45vh;
+        margin-top: 10px;
+        margin-bottom: 80px;
+        gap: 10px;
+    }
+
+}
+
+
+/* ZOOTOPIA - FOUR IMAGE DIVISIONS */
+
+.zootopia-images {
+    display: grid;
+
+    grid-template-columns: 2fr 1.01fr 1.09fr;
+
+    gap: 23px;
+
+    align-items: stretch;
+}
+
+/* MIDDLE COLUMN - 40:60 SPLIT */
+
+.zootopia-middle {
+    display: grid;
+
+    grid-template-rows: 40fr 60fr;
+
+    gap: 21px;
+
+    min-height: 0;
+}
+
+/* ALL FOUR IMAGE BOXES */
+
+.zootopia-images .image-box {
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+}
+
+/* REMOVE DESCRIPTION BORDER */
+
+.zootopia-description {
+    border: none;
+}
+
+.project-description {
+    border: none;
+}
+
+
+/* =================================
+   THANK YOU PAGE
+================================= */
+
+.thankyou-page {
+
+    width: 100%;
+    min-height: 100vh;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        #fffde8 0%,
+        #d6f9ec 38%,
+        #a0f4ee 70%,
+        #53e1e9 100%
+    );
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* BACK ARROW */
+
+.thankyou-back {
+
+    position: absolute;
+
+    top: 4%;
+    left: 3%;
+
+    width: 65px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #b5a9e8;
+
+    color: white;
+
+    font-size: 35px;
+    text-decoration: none;
+
+    border-radius: 15px;
+
+    box-shadow: 0 4px 0 blue;
+
+    transition: 0.3s ease;
+}
+
+.thankyou-back:hover {
+
+    transform: translateX(-5px);
+
+    background: #5145df;
+}
+
+
+/* THANK YOU HEADING */
+
+
+.thankyou-heading {
+
+    position: absolute;
+
+    top: 32%;
+
+    width: 100%;
+
+    margin: 0;
+
+    text-align: center;
+
+    color: #000000;
+
+    font-family: 'Anton', sans-serif;
+
+    font-size: clamp(100px, 22vw, 360px);
+
+    font-weight: 400;
+
+    line-height: 0.9;
+
+    letter-spacing: -3px;
+}
+
+
+
+/* CONTACT BUTTONS */
+
+.thankyou-contact {
+
+    position: absolute;
+
+    top: 75%;
+
+    width: 72%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 9%;
+}
+
+
+/* INDIVIDUAL CONTACT CARD */
+
+.contact-card {
+
+    min-height: 100px;
+
+    padding: 15px 20px;
+
+    background: #1716e8;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    text-align: center;
+
+    transition: 0.3s ease;
+}
+
+
+/* CONTACT TEXT */
+
+.contact-label {
+
+    font-family: 'Barlow Condensed', sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.contact-detail {
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 400;
+}
+
+
+/* HOVER EFFECT */
+
+.contact-card:hover {
+
+    background: #b5a9e8;
+
+    color: #1716e8;
+
+    transform: translateY(-7px);
+
+    box-shadow: 0 7px 0 #1716e8;
+}
+
+
+/* RESPONSIVE ADJUSTMENT */
+
+@media (max-width: 700px) {
+
+    .thankyou-heading {
+        font-size: 20vw;
+        top: 35%;
+    }
+
+    .thankyou-contact {
+        width: 85%;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        top: 65%;
+    }
+
+    .contact-card {
+        min-height: 75px;
+    }
+
+}
+
+/* INDIVIDUAL GLASS TAPE POSITIONS */
+
+/* GRAPHIC WORK */
+.graphic-page .section-tape-left {
+    left: 29%;
+    top: 44%;
+}
+
+.graphic-page .section-tape-right {
+    right: 29%;
+}
+
+
+/* MODELS */
+.models-page .section-tape-left {
+    left: 37%;
+    top: 44%;
+}
+
+.models-page .section-tape-right {
+    right: 37%;
+}
+
+/* PACKAGING DESIGN */
+.packaging-page .section-tape-left {
+    left: 23%;
+    top: 44%;
+}
+
+.packaging-page .section-tape-right {
+    right: 23%;
+}
+
+
+/* MISCELLANEOUS */
+.miscellaneous-page .section-tape-left {
+    left: 28%;
+    top: 44%;
+}
+
+.miscellaneous-page .section-tape-right {
+    right: 28%;
+}
+
+/* SHOW COMPLETE IMAGE WITHOUT CROPPING */
+
+.image-box img.show-full {
+    object-fit: contain;
+}
+
+/* =====================================
+   STORYBOOK - NEW IMAGE LAYOUT
+===================================== */
+
+.storybook-page .costa-images {
+
+    grid-template-columns: repeat(6, 1fr);
+
+    grid-template-rows: 1fr 1fr;
+
+    gap: 24px;
+}
+
+
+/* TWO TOP IMAGES */
+
+.storybook-page .costa-image-1 {
+    grid-column: 1 / 4;
+    grid-row: 1;
+}
+
+.storybook-page .costa-image-2 {
+    grid-column: 4 / 7;
+    grid-row: 1;
+}
+
+
+/* THREE BOTTOM VERTICAL IMAGES */
+
+.storybook-page .costa-image-3 {
+    grid-column: 1 / 3;
+    grid-row: 2;
+}
+
+.storybook-page .costa-image-4 {
+    grid-column: 3 / 5;
+    grid-row: 2;
+}
+
+.storybook-page .costa-image-5 {
+    grid-column: 5 / 7;
+    grid-row: 2;
+}
+
+/* =====================================
+   ZOOTOPIA - FOUR EQUAL VERTICAL IMAGES
+===================================== */
+
+.zootopia-four-page .zootopia-images {
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    grid-template-rows: 1fr;
+
+    gap: 20px;
+}
+
+
+/* TIME STORY - FOUR EQUAL VERTICAL IMAGES */
+
+.time-story-page .zootopia-images {
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    grid-template-rows: 1fr;
+
+    gap: 20px;
+}
+
+
+/* KEEP ALL FOUR IMAGE DIVISIONS EQUAL */
+
+.zootopia-four-page .zootopia-images .image-box,
+.time-story-page .zootopia-images .image-box {
+
+    grid-column: auto;
+    grid-row: 1;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* QUICK NAVIGATION LINKS */
+
+/* Change this colour whenever you want */
+:root {
+    --quick-nav-color: #3949E8;
+    --quick-nav-hover: #111111;
+}
+
+.quick-navigation {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 30px;
+
+    z-index: 1000;
+
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.quick-navigation a {
+    color: var(--quick-nav-color);
+    text-decoration: none;
+}
+
+.quick-navigation a:hover {
+    color: var(--quick-nav-hover);
+    text-decoration: underline;
+}
